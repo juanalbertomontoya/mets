@@ -1,28 +1,7 @@
-METS S.A. | Revisión de la minuta del 7 de diciembre de 2026
+METS — Home
 
-VISTA PREVIA
-Descomprime el ZIP y abre index.html. Mantén juntos index.html, styles.css, app.js y assets. La portada y Nosotros usan pósteres locales mientras cargan los vídeos de Vimeo. Los vídeos y las fuentes de Google necesitan conexión.
-
-FORMULARIOS
-Hay dos circuitos independientes. En la vista previa y en alojamiento estático se ofrece abrir la aplicación de correo. El usuario revisa el borrador y lo envía desde su cuenta. Para postular por esta vía debe adjuntar el CV personalmente. La vista previa nunca comunica que una solicitud ha sido recibida.
-
-ENVÍO DIRECTO PARA EL ALOJAMIENTO DEFINITIVO
-Se incluye una aplicación WSGI en backend/solicitudes.py, sin dependencias externas (Python 3.10+). TI puede montar el callable solicitudes:application en POST /api/solicitudes del mismo dominio o subdirectorio. La carpeta backend va fuera de la raíz pública. Publicar solo los archivos de la vista previa sirve para un hosting estático.
-
-1. Configura METS_SMTP_HOST, METS_MAIL_FROM y, si el servidor lo exige, METS_SMTP_USER y METS_SMTP_PASSWORD. METS_SMTP_PORT es 587 por defecto. El transporte utiliza STARTTLS. Guarda las credenciales en el entorno del servidor.
-2. En el <head> de index.html añade <meta name="mets-form-api" content="./api/solicitudes"> cuando la ruta esté operativa y se haya autorizado el tratamiento de datos. Protege la ruta pública con los límites de frecuencia del alojamiento. El límite de petición del proxy debe admitir el CV codificado (algo más de 4 MiB).
-3. Prueba los dos circuitos en un entorno de correo de pruebas. Comprueba los destinatarios, la entrega del PDF/DOCX y la respuesta con referencia antes de activar el correo de producción. En errores de transporte el formulario conserva los datos y comunica que el envío no está confirmado.
-
-La distribución se define en el servidor:
-Comercial — prain@mets.cl, cmarchant@mets.cl, jguajardo@mets.cl, sgodas@mets.cl.
-Postulaciones — sgodas@mets.cl, prain@mets.cl, selecciondepersonal@mets.cl.
-
-Cada solicitud aceptada por el servidor de correo incluye una referencia en pantalla y en el asunto del mensaje para el seguimiento en la bandeja del equipo. La aplicación no crea una base de datos de prospectos ni guarda copias locales de los currículums. TI debe definir las reglas de archivo y eliminación en el servicio de correo. La confirmación indica aceptación por el transporte, no lectura por el destinatario. TI puede revisar los registros de distribución parcial del transporte.
-
-CONTENIDOS PENDIENTES DE VALIDACIÓN
-• Confirmar institucionalmente la trayectoria antes de incorporar «más de 20 años». La referencia visual decía «15 años» y la minuta indica que prevalece la cifra confirmada por METS.
-• El prototipo de origen describía como ficticios los ejemplos atribuidos a Caja Vecina (30 %), AIEP (22 %) y Sonda (45 %). Se conserva el objetivo de cada caso, con desafío, solución e indicador de resultado. Para sustituirlos por casos reales, aportar período, valores de partida y llegada, fuente y permiso de publicación.
-• Confirmar qué empresas son clientes actuales, cuáles son referencias históricas y para qué logos existe autorización antes de recuperar el carrusel de marcas. Los activos originales se conservan en assets. Validar nombres, cargos, retratos y enlaces antes de publicar fichas personales.
-• Confirmar alcance de soporte, cobertura presencial/remota, horarios, herramientas, integraciones y aplicaciones de IA por proyecto. Los sectores y los flujos de IA se presentan como ejemplos.
-• Dirección y RUT reproducidos según la minuta. Validar los datos corporativos y los canales de contacto antes de publicar.
-• Gerencia, TI y asesoría jurídica deben revisar los campos y avisos, proveedores (incluidos Vimeo, Google Fonts y correo), cookies, analítica, medidas de seguridad, canal de privacidad, responsable interno y plazos de conservación. Incorporar las versiones aprobadas de privacidad y términos. El sitio mantiene noindex en esta revisión.
+Archivos principales: index.html, styles.css y app.js.
+Mantén la carpeta assets junto a estos archivos.
+Para publicarlo, sube todo el contenido del ZIP a tu hosting.
+Los vídeos de Vimeo y las fuentes de Google requieren conexión a internet.
+El formulario prepara un correo; no tiene backend de envío.
